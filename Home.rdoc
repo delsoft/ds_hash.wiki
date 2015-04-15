@@ -8,13 +8,18 @@ A Ruby Hash class extensions.
 
 == Learning by example
 
-_Hash_.+compact+
+_Hash_.+deep_key?+
+  
+  hash = { :a => { :b => 'b' } }
+  hash.deep_key? :a, :b    # return true
+  hash.deep_key? :a, :x    # return false
 
-  { a: 1, b: nil }.compact == { a: 1 }  # remove nil values
+_Hash_.+deep_fetch+
+  
+  hash = { :a => { :b => 'hello' } }
+  hash.deep_key? :a, :b    # return 'hello'
+  hash.deep_key? :a, :x    # return nil
 
-_Hash_.+compact!+
-
-  vide: Hash.compact
 
 _Hash_.+deep_dup+
 
@@ -25,6 +30,41 @@ _Hash_.+deep_dup+
   hash[:a][:c] #=> nil
   dup[:a][:c]  #=> "c"
 
+_Hash_.+to_struct+
 
-
+  hash = { :a => { :b => 'hello' } }
+  struct  = hash.to_struct     # Returns a nested struct 
+  puts struct.a                #  { :b => 'hello' }
+  puts struct.a.b              # 'hello'
   
+_Hash_.+compact+
+
+  { a: 1, b: nil }.compact == { a: 1 }  # remove nil values
+  
+_Hash_.+compact!+
+
+  vide Hash.compact
+
+_Hash_.+clean+
+
+  idem Hash.compact
+
+_Hash_.+clean!+
+
+  idem Hash.compact!
+
+== Contributing to ds_hash
+ 
+* Check out the latest master to make sure the feature hasn't been implemented or the bug hasn't been fixed yet.
+* Check out the issue tracker to make sure someone already hasn't requested it and/or contributed it.
+* Fork the project.
+* Start a feature/bugfix branch.
+* Commit and push until you are happy with your contribution.
+* Make sure to add tests for it. This is important so I don't break it in a future version unintentionally.
+* Please try not to mess with the Rakefile, version, or history. If you want to have your own version, or is otherwise necessary, that is fine, but please isolate to its own commit so I can cherry-pick around it.
+
+== Copyright
+
+Copyright (c) 2013 nardele salomon. See LICENSE.txt for
+further details.
+

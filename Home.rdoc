@@ -11,7 +11,6 @@ A Ruby Hash class extensions.
 _Hash_.+compact+
 
   { a: 1, b: nil }.compact == { a: 1 }  # remove nil values
-  { a: 1, nil: 1 }.compact == { a: 1 }  # remove nil keys
 
 _Hash_.+compact!+
 
